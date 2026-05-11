@@ -1,242 +1,229 @@
 <!DOCTYPE html>
 <html lang="pl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kapłanka Wszechświata ✨</title>
+    <style>
+        html {
+            scroll-behavior: smooth;
+        }
 
-<title>Kapłanka Wszechświata</title>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #0f0b1f;
+            color: white;
+            line-height: 1.8;
+        }
 
-<style>
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(20, 15, 36, 0.95);
+            padding: 15px 0;
+            text-align: center;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #241a3f;
+        }
 
-html{
-scroll-behavior:smooth;
-}
+        nav a {
+            color: white;
+            margin: 0 15px;
+            text-decoration: none;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: color 0.3s;
+        }
 
-body{
-margin:0;
-font-family:Arial;
-background:#0f0b1f;
-color:white;
-line-height:1.8;
-}
+        nav a:hover {
+            color: #d8b4fe;
+        }
 
-nav{
-position:fixed;
-top:0;
-width:100%;
-background:#140f24;
-padding:20px;
-text-align:center;
-z-index:1000;
-}
+        header {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+            background: radial-gradient(circle at center, #1e1440 0%, #0f0b1f 100%);
+        }
 
-nav a{
-color:white;
-margin:0 15px;
-text-decoration:none;
-font-size:18px;
-}
+        .hero {
+            max-width: 800px;
+        }
 
-header{
-height:100vh;
-display:flex;
-justify-content:center;
-align-items:center;
-text-align:center;
-padding:20px;
-background:linear-gradient(to bottom,#140f24,#0f0b1f);
-}
+        .hero h1 {
+            font-size: clamp(40px, 8vw, 70px);
+            color: #d8b4fe;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px rgba(216, 180, 254, 0.3);
+        }
 
-.hero{
-max-width:700px;
-}
+        .hero p {
+            font-size: clamp(18px, 4vw, 24px);
+            opacity: 0.9;
+        }
 
-.hero h1{
-font-size:60px;
-color:#d8b4fe;
-}
+        .btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 18px 40px;
+            background: #a855f7;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 18px;
+            font-weight: bold;
+            transition: transform 0.3s, background 0.3s, box-shadow 0.3s;
+        }
 
-.hero p{
-font-size:22px;
-}
+        .btn:hover {
+            background: #9333ea;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(168, 85, 247, 0.4);
+        }
 
-.btn{
-display:inline-block;
-margin-top:20px;
-padding:15px 35px;
-background:#a855f7;
-color:white;
-text-decoration:none;
-border-radius:15px;
-font-size:18px;
-}
+        section {
+            padding: 100px 20px;
+            max-width: 1000px;
+            margin: auto;
+        }
 
-section{
-padding:100px 20px;
-max-width:900px;
-margin:auto;
-}
+        .card {
+            background: #1b1430;
+            padding: 40px;
+            border-radius: 30px;
+            border: 1px solid #241a3f;
+        }
 
-.card{
-background:#1b1430;
-padding:40px;
-border-radius:25px;
-margin-top:30px;
-}
+        h2 {
+            color: #d8b4fe;
+            font-size: 40px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
 
-h2{
-color:#d8b4fe;
-font-size:40px;
-}
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
 
-.products{
-display:grid;
-grid-template-columns:1fr 1fr;
-gap:20px;
-}
+        .product {
+            background: #241a3f;
+            padding: 30px;
+            border-radius: 25px;
+            text-align: center;
+            transition: transform 0.3s;
+            border: 1px solid transparent;
+        }
 
-.product{
-background:#241a3f;
-padding:25px;
-border-radius:20px;
-}
+        .product:hover {
+            transform: scale(1.03);
+            border-color: #a855f7;
+        }
 
-.socials a{
-display:block;
-margin-top:15px;
-color:#d8b4fe;
-text-decoration:none;
-font-size:20px;
-}
+        .socials {
+            text-align: center;
+        }
 
-footer{
-padding:40px;
-text-align:center;
-opacity:0.7;
-}
+        .socials a {
+            display: inline-block;
+            margin: 10px 20px;
+            color: #d8b4fe;
+            text-decoration: none;
+            font-size: 22px;
+            font-weight: bold;
+        }
 
-@media(max-width:700px){
+        footer {
+            padding: 60px 20px;
+            text-align: center;
+            opacity: 0.6;
+            font-size: 14px;
+            border-top: 1px solid #1b1430;
+        }
 
-.hero h1{
-font-size:40px;
-}
-
-.products{
-grid-template-columns:1fr;
-}
-
-nav a{
-display:block;
-margin-top:10px;
-}
-
-}
-
-</style>
+        @media(max-width:700px){
+            nav a {
+                margin: 0 8px;
+                font-size: 14px;
+            }
+            section {
+                padding: 60px 20px;
+            }
+        }
+    </style>
 </head>
-
 <body>
 
 <nav>
-
-<a href="#o-mnie">O mnie</a>
-<a href="#produkty">Produkty</a>
-<a href="#sesje">Sesje</a>
-<a href="#kontakt">Kontakt</a>
-
+    <a href="#o-mnie">O mnie</a>
+    <a href="#produkty">Produkty</a>
+    <a href="#sesje">Sesje</a>
+    <a href="#kontakt">Kontakt</a>
 </nav>
 
 <header>
-
-<div class="hero">
-
-<h1>Kapłanka Wszechświata ✨</h1>
-
-<p>
-Przestrzeń transformacji, intuicji,
-manifestacji i duchowego rozwoju.
-</p>
-
-<a class="btn" href="#produkty">
-Zobacz ofertę
-</a>
-
-</div>
-
+    <div class="hero">
+        <h1>Kapłanka Wszechświata ✨</h1>
+        <p>Przestrzeń transformacji, intuicji, manifestacji i duchowego rozwoju.</p>
+        <a class="btn" href="#produkty">Zobacz ofertę</a>
+    </div>
 </header>
 
 <section id="o-mnie">
-
-<h2>O mnie</h2>
-
-<div class="card">
-
-<p>
-Hej ✨  
-Jestem Kapłanką Wszechświata i tworzę przestrzeń
-dla osób, które chcą wejść głębiej
-w swoją intuicję, energię i świadomość.
-
-Łączę rozwój duchowy, manifestację,
-energię kobiecą oraz pracę z podświadomością.
-</p>
-
-</div>
-
+    <h2>O mnie</h2>
+    <div class="card">
+        <p>
+            Hej ✨ Jestem Kapłanką Wszechświata i tworzę przestrzeń dla osób, które chcą wejść głębiej w swoją intuicję, energię i świadomość. 
+            Łączę rozwój duchowy, manifestację, energię kobiecą oraz pracę z podświadomością. Pomagam Ci odkryć Twoją wewnętrzną moc i zharmonizować życie z Twoim najwyższym przeznaczeniem.
+        </p>
+    </div>
 </section>
 
 <section id="produkty">
-
-<h2>Produkty cyfrowe</h2>
-
-<div class="products">
-
-<div class="product">
-
-</div>
-
-<div class="product">
+    <h2>Produkty cyfrowe</h2>
+    <div class="products">
+        <div class="product">
+            <h3>E-book Manifestacji</h3>
+            <p>Praktyczny przewodnik jak przyciągać wymarzone życie krok po kroku.</p>
+        </div>
+        <div class="product">
+            <h3>Medytacje Intuicyjne</h3>
+            <p>Zbiór nagrań, które pomogą Ci połączyć się z Twoim wnętrzem.</p>
+        </div>
+    </div>
+</section>
 
 <section id="sesje">
-
-<h2>Sesje 1:1</h2>
-
-<div class="card">
-
-<p>
-Indywidualne sesje duchowe,
-rozklady tarota, analiza matrycy losu
-manifestacja i guidance.
-Zapisy na sesje na instagramie w wiadomosci prywatnej.
-</p>
-
-</div>
-
+    <h2>Sesje 1:1</h2>
+    <div class="card">
+        <p style="text-align: center;">
+            Indywidualne sesje duchowe, rozkłady tarota, analiza matrycy losu, manifestacja i guidance. 
+            <br><br>
+            <strong>Zapisy na sesje odbywają się na Instagramie poprzez wiadomość prywatną.</strong>
+        </p>
+    </div>
 </section>
 
 <section id="kontakt">
-
-<h2>Social media</h2>
-
-<div class="card socials">
-
-<a href="https://tiktok.com/@mrozik.emilia">
-TikTok
-</a>
-
-<a href="https://instagram.com/mrozikemilia">
-Instagram
-</a>
-
-</div>
-
+    <h2>Social media</h2>
+    <div class="card socials">
+        <a href="https://tiktok.com/@mrozik.emilia" target="_blank">TikTok</a>
+        <a href="https://instagram.com/mrozikemilia" target="_blank">Instagram</a>
+    </div>
 </section>
 
 <footer>
-
-Kapłanka Wszechświata ✨
-
+    &copy; 2026 Kapłanka Wszechświata ✨ Wszelkie prawa zastrzeżone.
 </footer>
 
 </body>
 </html>
+
